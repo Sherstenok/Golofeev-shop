@@ -47,6 +47,10 @@
       color: var(--text);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
     }
 
     body.modal-open {
@@ -312,8 +316,11 @@
     }
 
     /* Основной каталог и шапка раздела */
-    main {
-      padding: 20px 0 56px;
+    main.container {
+      width: 100%;
+      flex: 1 0 auto;
+      padding-top: 22px;
+      padding-bottom: 56px;
     }
 
     .section-intro {
@@ -886,8 +893,9 @@
         font-size: 0.84rem;
       }
 
-      main {
-        padding: 28px 0 72px;
+      main.container {
+        padding-top: 28px;
+        padding-bottom: 76px;
       }
 
       .section-desc {
