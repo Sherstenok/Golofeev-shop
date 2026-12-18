@@ -1638,5 +1638,28 @@
 
     init();
   </script>
+<p style="text-align:center; font-size:13px; opacity:0.75; margin:24px 0;">
+  <a href="privacy.html" style="color:inherit;">Политика конфиденциальности</a>
+</p>
+   <div id="cookie-banner" style="display:none; position:fixed; left:16px; right:16px; bottom:16px; max-width:520px; margin:0 auto; background:#1f2d24; color:#f7f4ee; padding:14px 16px; border-radius:14px; box-shadow:0 8px 24px rgba(0,0,0,0.25); z-index:9999; font-size:13px; line-height:1.45; align-items:center; justify-content:space-between; gap:12px;">
+  <span>Сайт использует файлы cookie и Яндекс Метрику для анализа посещаемости. <a href="privacy.html" style="color:#e6a382; text-decoration:underline;">Подробнее</a></span>
+  <button id="cookie-ok" type="button" style="background:#b86542; color:#fff; border:none; border-radius:8px; padding:8px 14px; font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap;">Понятно</button>
+</div>
+<script>
+  (function () {
+    if (!localStorage.getItem('cookie_accepted')) {
+      var b = document.getElementById('cookie-banner');
+      if (b) b.style.display = 'flex';
+    }
+    var btn = document.getElementById('cookie-ok');
+    if (btn) {
+      btn.addEventListener('click', function () {
+        localStorage.setItem('cookie_accepted', '1');
+        var b = document.getElementById('cookie-banner');
+        if (b) b.style.display = 'none';
+      });
+    }
+  })();
+</script> 
 </body>
 </html>
