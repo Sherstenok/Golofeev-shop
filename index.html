@@ -758,21 +758,70 @@
     footer {
       background: var(--forest);
       color: rgba(247, 244, 238, 0.72);
-      padding: 28px 0;
+      padding: 30px 0 34px;
       font-size: 0.84rem;
+      border-top: 1px solid rgba(201, 169, 122, 0.18);
     }
 
     .footer-inner {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 16px;
+    }
+
+    .footer-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
     .footer-brand {
       font-family: var(--font-serif);
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       color: #FBF9F5;
       font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: rgba(247, 244, 238, 0.65);
+    }
+
+    .footer-contact {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .footer-contact-label {
+      font-size: 0.78rem;
+      color: rgba(247, 244, 238, 0.72);
+    }
+
+    .footer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid rgba(201, 169, 122, 0.42);
+      background: rgba(255, 255, 255, 0.06);
+      color: #FBF9F5;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .footer-link:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--gold);
+    }
+
+    .footer-link:active {
+      transform: scale(0.98);
     }
 
     /* Планшет и ПК */
@@ -864,6 +913,10 @@
         justify-content: space-between;
         align-items: center;
       }
+
+      .footer-contact {
+        align-items: flex-end;
+      }
     }
 
     @media (min-width: 1040px) {
@@ -919,8 +972,16 @@
 
   <footer>
     <div class="container footer-inner">
-      <span class="footer-brand">Мастерская Александра Голофеева</span>
-      <span>© 2026 · Заказы на маркетплейсах и напрямую в мессенджере</span>
+      <div class="footer-info">
+        <span class="footer-brand">Мастерская Александра Голофеева</span>
+        <span class="footer-copy">© 2026 · Заказы на маркетплейсах и обратная связь</span>
+      </div>
+      <div class="footer-contact">
+        <span class="footer-contact-label">Обратная связь, вопросы и новинки</span>
+        <a href="https://max.ru/channel_Golofeev" target="_blank" rel="noopener noreferrer" class="footer-link">
+          <span class="dot dot-max"></span>Канал в MAX →
+        </a>
+      </div>
     </div>
   </footer>
 
