@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Мастерская Александра Голофеева</title>
   <meta name="description" content="Авторские 3D-печатные закладки, ламинированные закладки, открытки, кейкапы и сувениры — Мастерская Александра Голофеева.">
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="apple-touch-icon" href="images/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -79,16 +81,17 @@
     .brand-mark {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       text-decoration: none;
       color: #F7F4EE;
     }
 
     .monogram {
-      width: 34px;
-      height: 34px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      border: 1px solid rgba(201, 169, 122, 0.55);
+      border: 1.5px solid rgba(201, 169, 122, 0.7);
+      background: #FFFFFF;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -97,7 +100,19 @@
       font-weight: 600;
       letter-spacing: 0.04em;
       color: var(--gold);
+      overflow: hidden;
       flex-shrink: 0;
+    }
+
+    .monogram.fallback {
+      background: transparent;
+    }
+
+    .monogram img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .kicker {
@@ -834,6 +849,11 @@
         padding: 40px 0 42px;
       }
 
+      .monogram {
+        width: 48px;
+        height: 48px;
+      }
+
       .hero-subtitle {
         font-size: 1rem;
       }
@@ -931,7 +951,9 @@
     <div class="container">
       <div class="hero-top">
         <a href="#" class="brand-mark" id="brand-home" aria-label="На главную">
-          <span class="monogram">АГ</span>
+          <span class="monogram">
+            <img src="images/logo.png" alt="Логотип Мастерской Александра Голофеева" onerror="this.parentElement.classList.add('fallback'); this.parentElement.textContent='АГ';">
+          </span>
           <span class="kicker">Авторская мастерская · Москва</span>
         </a>
       </div>
