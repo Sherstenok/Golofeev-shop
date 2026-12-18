@@ -4,18 +4,29 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Мастерская Александра Голофеева</title>
-  <meta name="description" content="3D-печатные закладки, авторские открытки, кейкапы и сувениры ручной работы — Мастерская Александра Голофеева.">
+  <meta name="description" content="Авторские 3D-печатные закладки, открытки, кейкапы и сувениры ручной работы — Мастерская Александра Голофеева.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #F9F7F3;
+      --bg: #F7F4EE;
       --surface: #FFFFFF;
-      --text: #24332C;
-      --muted: #5F6D66;
-      --accent: #D97C56;
-      --accent-hover: #C26844;
-      --border: #E6DFD5;
-      --radius: 16px;
-      --shadow: 0 4px 18px rgba(36, 51, 44, 0.06);
+      --surface-soft: #EFEAE1;
+      --forest: #182620;
+      --forest-soft: #23352D;
+      --text: #1B2420;
+      --muted: #646E68;
+      --accent: #C96F4B;
+      --accent-hover: #B25B39;
+      --gold: #C9A97A;
+      --border: #E5DDD0;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-sm: 0 2px 10px rgba(24, 38, 32, 0.04);
+      --shadow-md: 0 12px 32px rgba(24, 38, 32, 0.10);
+      --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     * {
@@ -24,74 +35,161 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-family: var(--font-sans);
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
 
+    body.modal-open {
+      overflow: hidden;
+    }
+
     .container {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 16px;
     }
 
-    /* Шапка */
-    header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 28px 0;
+    /* Тёмная бутиковая шапка */
+    .hero-wrap {
+      background:
+        radial-gradient(circle at 88% 18%, rgba(201, 111, 75, 0.18), transparent 44%),
+        radial-gradient(circle at 12% 90%, rgba(201, 169, 122, 0.12), transparent 42%),
+        var(--forest);
+      color: #F7F4EE;
+      padding: 22px 0 24px;
+      border-bottom: 1px solid rgba(201, 169, 122, 0.22);
     }
 
-    .hero {
+    .hero-top {
       display: flex;
-      flex-direction: column;
-      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
     }
 
-    .hero h1 {
-      font-size: clamp(1.6rem, 3vw, 2.2rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #F7F4EE;
     }
 
-    .hero p {
-      color: var(--muted);
-      max-width: 640px;
+    .monogram {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 169, 122, 0.55);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
       font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .kicker {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 6.5vw, 3rem);
+      font-weight: 600;
+      line-height: 1.04;
+      letter-spacing: -0.01em;
+      margin-bottom: 10px;
+      color: #FBF9F5;
+    }
+
+    .hero-subtitle {
+      font-size: 0.9rem;
+      color: rgba(247, 244, 238, 0.78);
+      max-width: 560px;
+      line-height: 1.5;
     }
 
     .store-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 6px;
+      gap: 8px;
+      margin-top: 16px;
     }
 
-    /* Кнопки-плашки площадок */
+    /* Полоса преимуществ мастерской */
+    .craft-strip {
+      background: #F1ECE3;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+
+    .craft-list {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      font-size: 0.78rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .craft-list::-webkit-scrollbar {
+      display: none;
+    }
+
+    .craft-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .craft-diamond {
+      width: 5px;
+      height: 5px;
+      background: var(--accent);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    /* Кнопки площадок */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 9px 15px;
+      padding: 10px 16px;
       border-radius: 10px;
-      font-size: 0.92rem;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
-      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.15s ease, background-color 0.18s ease, border-color 0.18s ease;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
     }
 
-    .btn:hover {
-      transform: translateY(-1px);
-      border-color: #CFC6B9;
-      background: #FCFBF8;
+    .btn:active {
+      transform: scale(0.98);
     }
 
     .btn-primary {
@@ -105,6 +203,17 @@
       border-color: var(--accent-hover);
     }
 
+    .hero-wrap .btn:not(.btn-primary) {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(247, 244, 238, 0.22);
+      color: #F7F4EE;
+    }
+
+    .hero-wrap .btn:not(.btn-primary):hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(201, 169, 122, 0.55);
+    }
+
     .btn-max {
       background: transparent;
       border-color: var(--accent);
@@ -112,77 +221,124 @@
     }
 
     .btn-max:hover {
-      background: rgba(217, 124, 86, 0.08);
-      border-color: var(--accent-hover);
-      color: var(--accent-hover);
+      background: rgba(201, 111, 75, 0.08);
     }
 
     .dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       flex-shrink: 0;
     }
 
-    .dot-ozon { background: #005BFF; }
+    .dot-ozon { background: #1A73FF; }
     .dot-wb   { background: #CB11AB; }
     .dot-ym   { background: #F5B700; }
     .dot-max  { background: var(--accent); }
 
-    /* Фильтры */
-    main {
-      padding: 28px 0 60px;
+    /* Липкая панель фильтров */
+    .filters-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 244, 238, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(229, 221, 208, 0.75);
+      padding: 12px 0;
     }
 
     .filters {
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       gap: 8px;
-      margin-bottom: 24px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
+    }
+
+    .filters::-webkit-scrollbar {
+      display: none;
     }
 
     .filter-btn {
-      padding: 8px 16px;
+      padding: 7px 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 0.92rem;
+      font-family: var(--font-sans);
+      font-size: 0.83rem;
       font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.16s ease;
     }
 
     .filter-btn:hover {
-      border-color: var(--accent);
+      border-color: var(--forest);
     }
 
     .filter-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #FFFFFF;
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #F7F4EE;
     }
 
-    /* Сетка каталога */
+    /* Основной каталог */
+    main {
+      padding: 18px 0 56px;
+    }
+
+    .catalog-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--forest);
+    }
+
+    .items-count {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* На телефоне сразу 2 аккуратные колонки */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
     }
 
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border: 1px solid rgba(229, 221, 208, 0.9);
+      border-radius: var(--radius-md);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #D4C8B6;
     }
 
     .card-media {
-      aspect-ratio: 4 / 3;
-      background: #F1ECE4;
+      aspect-ratio: 4 / 5;
+      background: linear-gradient(155deg, #F3EFE7 0%, #E7DFD2 100%);
       position: relative;
       overflow: hidden;
       display: flex;
@@ -195,99 +351,411 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover .card-media img {
+      transform: scale(1.03);
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(24, 38, 32, 0.86);
+      color: #F7F4EE;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 6px;
+      backdrop-filter: blur(4px);
     }
 
     .img-placeholder {
-      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 14px;
       text-align: center;
-      color: var(--muted);
-      font-size: 0.88rem;
+      color: #7D7568;
+    }
+
+    .img-placeholder-mono {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(125, 117, 104, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-style: italic;
+      color: #6B6256;
+    }
+
+    .img-placeholder span {
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
     }
 
     .card-body {
-      padding: 16px;
+      padding: 11px 11px 12px;
       display: flex;
       flex-direction: column;
       flex-grow: 1;
-      gap: 8px;
+      gap: 5px;
     }
 
     .card-category {
-      font-size: 0.78rem;
+      font-size: 0.66rem;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.08em;
       color: var(--accent);
       font-weight: 700;
     }
 
     .card-title {
-      font-size: 1.08rem;
-      font-weight: 700;
-      line-height: 1.3;
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 600;
+      line-height: 1.18;
+      color: var(--forest);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
+    /* На мобильном прячем длинное описание в шторку, чтобы сетка дышала */
     .card-desc {
-      font-size: 0.92rem;
+      display: none;
+      font-size: 0.85rem;
       color: var(--muted);
-      flex-grow: 1;
+      line-height: 1.45;
+      margin-top: 2px;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      border-top: 1px solid rgba(229, 221, 208, 0.6);
     }
 
     .card-price {
-      font-size: 1.2rem;
+      font-size: 0.98rem;
       font-weight: 700;
-      margin-top: 6px;
+      color: var(--forest);
+      white-space: nowrap;
     }
 
-    .card-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .card-actions .btn {
-      width: 100%;
-      padding: 10px 12px;
-      font-size: 0.9rem;
+    .card-cta {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      white-space: nowrap;
     }
 
     .status-box {
+      grid-column: 1 / -1;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
+      border-radius: var(--radius-md);
+      padding: 28px 20px;
       text-align: center;
       color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Выезжающая карточка товара (модальное окно / шторка) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 24, 20, 0.62);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 100;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-sheet {
+      background: var(--surface);
+      width: 100%;
+      max-width: 760px;
+      max-height: 92vh;
+      border-radius: 22px 22px 0 0;
+      overflow-y: auto;
+      position: relative;
+      transform: translateY(24px);
+      transition: transform 0.24s ease;
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.22);
+    }
+
+    .modal-backdrop.open .modal-sheet {
+      transform: translateY(0);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 5;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(24, 38, 32, 0.72);
+      color: #FFFFFF;
+      font-size: 1.35rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .modal-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .modal-media {
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(155deg, #F3EFE7 0%, #E7DFD2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .modal-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-content {
+      padding: 20px 18px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 600;
+      line-height: 1.12;
+      color: var(--forest);
+    }
+
+    .modal-price {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--forest);
+    }
+
+    .modal-desc {
+      font-size: 0.94rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 4px;
+    }
+
+    .modal-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .modal-actions .btn {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 0.92rem;
     }
 
     /* Подвал */
     footer {
-      border-top: 1px solid var(--border);
-      padding: 24px 0;
-      color: var(--muted);
-      font-size: 0.88rem;
+      background: var(--forest);
+      color: rgba(247, 244, 238, 0.72);
+      padding: 28px 0;
+      font-size: 0.84rem;
     }
 
     .footer-inner {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .footer-brand {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: #FBF9F5;
+      font-weight: 600;
+    }
+
+    /* Планшет и ПК */
+    @media (min-width: 720px) {
+      .container {
+        padding: 0 28px;
+      }
+
+      .hero-wrap {
+        padding: 40px 0 42px;
+      }
+
+      .hero-subtitle {
+        font-size: 1rem;
+      }
+
+      .craft-list {
+        justify-content: flex-start;
+        gap: 28px;
+        font-size: 0.84rem;
+      }
+
+      main {
+        padding: 28px 0 72px;
+      }
+
+      .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+      }
+
+      .card {
+        border-radius: var(--radius-lg);
+      }
+
+      .card-body {
+        padding: 16px 18px 18px;
+        gap: 7px;
+      }
+
+      .card-title {
+        font-size: 1.32rem;
+      }
+
+      .card-desc {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .card-price {
+        font-size: 1.12rem;
+      }
+
+      .card-cta {
+        font-size: 0.84rem;
+      }
+
+      .modal-backdrop {
+        align-items: center;
+        padding: 24px;
+      }
+
+      .modal-sheet {
+        border-radius: 22px;
+      }
+
+      .modal-layout {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .modal-media {
+        aspect-ratio: auto;
+        min-height: 380px;
+      }
+
+      .modal-content {
+        padding: 28px 28px 28px 24px;
+      }
+
+      .footer-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    @media (min-width: 1040px) {
+      .grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container hero">
-      <h1>Мастерская Александра Голофеева</h1>
-      <p>3D-печатные закладки, авторские открытки, кейкапы и сувениры — всё проектирую, печатаю и собираю сам.</p>
+  <header class="hero-wrap">
+    <div class="container">
+      <div class="hero-top">
+        <a href="#" class="brand-mark" aria-label="Наверх">
+          <span class="monogram">АГ</span>
+          <span class="kicker">Авторская мастерская · Москва</span>
+        </a>
+      </div>
+      <h1 class="hero-title">Мастерская Александра Голофеева</h1>
+      <p class="hero-subtitle">3D-печатные закладки, открытки на плотной бумаге, кейкапы и сувениры. Каждый предмет проектирую, печатаю и собираю сам.</p>
       <div id="store-links" class="store-links"></div>
     </div>
   </header>
 
+  <div class="craft-strip">
+    <div class="container">
+      <div class="craft-list">
+        <span class="craft-item"><span class="craft-diamond"></span>Штучное производство, не масс-маркет</span>
+        <span class="craft-item"><span class="craft-diamond"></span>Личный контроль каждого изделия</span>
+        <span class="craft-item"><span class="craft-diamond"></span>Удобная доставка через маркетплейсы</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="filters-bar">
+    <div class="container">
+      <div id="filters" class="filters" aria-label="Категории товаров"></div>
+    </div>
+  </div>
+
   <main class="container">
-    <div id="filters" class="filters" aria-label="Категории товаров"></div>
+    <div class="catalog-meta">
+      <h2 id="section-title" class="section-title">Каталог</h2>
+      <span id="items-count" class="items-count"></span>
+    </div>
     <div id="catalog" class="grid">
       <div class="status-box">Загружаю каталог...</div>
     </div>
@@ -295,24 +763,69 @@
 
   <footer>
     <div class="container footer-inner">
-      <span>© 2026 Мастерская Александра Голофеева</span>
-      <span>Заказы — на маркетплейсах или напрямую в мессенджере</span>
+      <span class="footer-brand">Мастерская Александра Голофеева</span>
+      <span>© 2026 · Заказы на маркетплейсах и напрямую в мессенджере</span>
     </div>
   </footer>
 
+  <!-- Шторка товара -->
+  <div id="product-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <button type="button" id="modal-close" class="modal-close" aria-label="Закрыть">&times;</button>
+      <div class="modal-layout">
+        <div id="modal-media" class="modal-media"></div>
+        <div class="modal-content">
+          <div id="modal-category" class="card-category"></div>
+          <h2 id="modal-title" class="modal-title"></h2>
+          <div id="modal-price" class="modal-price"></div>
+          <p id="modal-desc" class="modal-desc"></p>
+          <div class="modal-note">Изготавливается вручную малыми партиями. Выберите удобную площадку для заказа или напишите напрямую.</div>
+          <div id="modal-actions" class="modal-actions"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     const PLATFORMS = [
-      { key: "ozon", label: "Купить на Ozon",  short: "Магазин на Ozon",  dot: "dot-ozon", cls: "" },
-      { key: "wb",   label: "Wildberries",     short: "Wildberries",      dot: "dot-wb",   cls: "" },
-      { key: "ym",   label: "Яндекс Маркет",   short: "Яндекс Маркет",    dot: "dot-ym",   cls: "" },
-      { key: "max",  label: "Связаться в MAX", short: "Написать в MAX",   dot: "dot-max",  cls: "btn-max" }
+      { key: "ozon", label: "Купить на Ozon",  short: "Магазин на Ozon", dot: "dot-ozon", cls: "" },
+      { key: "wb",   label: "Wildberries",     short: "Wildberries",     dot: "dot-wb",   cls: "" },
+      { key: "ym",   label: "Яндекс Маркет",   short: "Яндекс Маркет",   dot: "dot-ym",   cls: "" },
+      { key: "max",  label: "Связаться в MAX", short: "Написать в MAX",  dot: "dot-max",  cls: "btn-max" }
     ];
 
     let allProducts = [];
     let currentCategory = "Все";
 
+    const modal = document.getElementById("product-modal");
+    const modalClose = document.getElementById("modal-close");
+
     function isValidUrl(url) {
       return typeof url === "string" && /^https?:\/\//i.test(url.trim());
+    }
+
+    function formatPrice(value) {
+      const num = Number(value);
+      if (Number.isNaN(num)) return "";
+      return num.toLocaleString("ru-RU") + " ₽";
+    }
+
+    function declOfNum(n, titles) {
+      const cases = [2, 0, 1, 1, 1, 2];
+      return titles[(n % 100 > 4 && n % 100 < 20) ? 2 : cases[Math.min(n % 10, 5)]];
+    }
+
+    function createPlaceholder() {
+      const ph = document.createElement("div");
+      ph.className = "img-placeholder";
+      const mono = document.createElement("div");
+      mono.className = "img-placeholder-mono";
+      mono.textContent = "АГ";
+      const txt = document.createElement("span");
+      txt.textContent = "Фото скоро";
+      ph.appendChild(mono);
+      ph.appendChild(txt);
+      return ph;
     }
 
     function createLinkButton(url, text, dotClass, extraClass, isPrimary) {
@@ -369,24 +882,84 @@
       });
     }
 
-    function formatPrice(value) {
-      const num = Number(value);
-      if (Number.isNaN(num)) return "";
-      return num.toLocaleString("ru-RU") + " ₽";
+    function openProductModal(product) {
+      const media = document.getElementById("modal-media");
+      media.innerHTML = "";
+
+      if (product.image && product.image.trim()) {
+        const img = document.createElement("img");
+        img.src = product.image.trim();
+        img.alt = product.title || "Товар мастерской";
+        img.onerror = () => {
+          media.innerHTML = "";
+          media.appendChild(createPlaceholder());
+        };
+        media.appendChild(img);
+      } else {
+        media.appendChild(createPlaceholder());
+      }
+
+      document.getElementById("modal-category").textContent = product.category || "";
+      document.getElementById("modal-title").textContent = product.title || "Без названия";
+      document.getElementById("modal-price").textContent = formatPrice(product.price);
+
+      const descEl = document.getElementById("modal-desc");
+      descEl.textContent = product.description || "";
+      descEl.style.display = product.description ? "block" : "none";
+
+      const actions = document.getElementById("modal-actions");
+      actions.innerHTML = "";
+
+      let primaryAdded = false;
+      PLATFORMS.forEach(p => {
+        if (!isValidUrl(product[p.key])) return;
+        const isPrimary = !primaryAdded && p.key !== "max";
+        if (isPrimary) primaryAdded = true;
+        actions.appendChild(
+          createLinkButton(product[p.key], p.label, p.dot, p.cls, isPrimary)
+        );
+      });
+
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
     }
+
+    function closeProductModal() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+    }
+
+    modalClose.addEventListener("click", closeProductModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeProductModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("open")) {
+        closeProductModal();
+      }
+    });
 
     function renderCatalog() {
       const container = document.getElementById("catalog");
+      const titleEl = document.getElementById("section-title");
+      const countEl = document.getElementById("items-count");
       container.innerHTML = "";
 
       const filtered = currentCategory === "Все"
         ? allProducts
         : allProducts.filter(p => p.category === currentCategory);
 
+      titleEl.textContent = currentCategory === "Все" ? "Все изделия" : currentCategory;
+      countEl.textContent = filtered.length
+        ? filtered.length + " " + declOfNum(filtered.length, ["позиция", "позиции", "позиций"])
+        : "";
+
       if (!filtered.length) {
         const box = document.createElement("div");
         box.className = "status-box";
-        box.textContent = "В этой категории пока нет товаров.";
+        box.textContent = "В этой категории пока нет изделий.";
         container.appendChild(box);
         return;
       }
@@ -394,27 +967,30 @@
       filtered.forEach(product => {
         const card = document.createElement("article");
         card.className = "card";
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+        card.setAttribute("aria-label", "Открыть " + (product.title || "товар"));
 
         const media = document.createElement("div");
         media.className = "card-media";
-
-        const makePlaceholder = () => {
-          media.innerHTML = "";
-          const ph = document.createElement("div");
-          ph.className = "img-placeholder";
-          ph.textContent = "Фото появится скоро";
-          media.appendChild(ph);
-        };
 
         if (product.image && product.image.trim()) {
           const img = document.createElement("img");
           img.src = product.image.trim();
           img.alt = product.title || "Товар мастерской";
           img.loading = "lazy";
-          img.onerror = makePlaceholder;
+          img.onerror = () => {
+            media.innerHTML = "";
+            media.appendChild(createPlaceholder());
+            if (product.badge) addBadge(media, product.badge);
+          };
           media.appendChild(img);
         } else {
-          makePlaceholder();
+          media.appendChild(createPlaceholder());
+        }
+
+        if (product.badge) {
+          addBadge(media, product.badge);
         }
 
         const body = document.createElement("div");
@@ -427,7 +1003,7 @@
           body.appendChild(cat);
         }
 
-        const title = document.createElement("h2");
+        const title = document.createElement("h3");
         title.className = "card-title";
         title.textContent = product.title || "Без названия";
         body.appendChild(title);
@@ -439,35 +1015,40 @@
           body.appendChild(desc);
         }
 
-        const priceText = formatPrice(product.price);
-        if (priceText) {
-          const price = document.createElement("div");
-          price.className = "card-price";
-          price.textContent = priceText;
-          body.appendChild(price);
-        }
+        const footer = document.createElement("div");
+        footer.className = "card-footer";
 
-        const actions = document.createElement("div");
-        actions.className = "card-actions";
+        const price = document.createElement("span");
+        price.className = "card-price";
+        price.textContent = formatPrice(product.price);
+        footer.appendChild(price);
 
-        let primaryAdded = false;
-        PLATFORMS.forEach(p => {
-          if (!isValidUrl(product[p.key])) return;
-          const isPrimary = !primaryAdded && p.key !== "max";
-          if (isPrimary) primaryAdded = true;
-          actions.appendChild(
-            createLinkButton(product[p.key], p.label, p.dot, p.cls, isPrimary)
-          );
-        });
+        const cta = document.createElement("span");
+        cta.className = "card-cta";
+        cta.textContent = "Купить →";
+        footer.appendChild(cta);
 
-        if (actions.children.length > 0) {
-          body.appendChild(actions);
-        }
-
+        body.appendChild(footer);
         card.appendChild(media);
         card.appendChild(body);
+
+        card.addEventListener("click", () => openProductModal(product));
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openProductModal(product);
+          }
+        });
+
         container.appendChild(card);
       });
+    }
+
+    function addBadge(parent, text) {
+      const badge = document.createElement("span");
+      badge.className = "card-badge";
+      badge.textContent = text;
+      parent.appendChild(badge);
     }
 
     async function init() {
@@ -484,7 +1065,7 @@
         container.innerHTML = "";
         const box = document.createElement("div");
         box.className = "status-box";
-        box.textContent = "Не удалось загрузить products.json — проверьте, что файл лежит рядом с index.html и в нём нет лишней запятой.";
+        box.textContent = "Не удалось загрузить products.json — проверьте файл в репозитории.";
         container.appendChild(box);
       }
     }
