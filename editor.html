@@ -144,6 +144,9 @@
       background: #182620;
       color: #F7F4EE;
       border: 1px solid #2D453B;
+      position: sticky;
+      top: 8px;
+      z-index: 50;
     }
 
     .field { margin-bottom: 12px; }
@@ -265,6 +268,7 @@
       padding: 6px 10px;
       font-size: 0.78rem;
       border-radius: 8px;
+      white-space: nowrap;
     }
 
     .btn-block { width: 100%; }
@@ -276,7 +280,7 @@
       margin-top: 10px;
     }
 
-    /* Блок фотографий */
+    /* Блок фотографий и сжатия */
     .photo-tools {
       display: flex;
       flex-direction: column;
@@ -285,6 +289,75 @@
       background: var(--bg);
       border: 1px dashed #CFC3AE;
       border-radius: 10px;
+    }
+
+    .compress-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--forest);
+      cursor: pointer;
+    }
+
+    .toggle-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--ok);
+      flex-shrink: 0;
+    }
+
+    .compress-opts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .compress-opts.hidden { display: none; }
+
+    .compress-opts label {
+      font-size: 0.74rem;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 3px;
+      font-weight: 600;
+    }
+
+    .compress-opts select {
+      padding: 7px 9px;
+      font-size: 0.84rem;
+    }
+
+    .rename-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .rename-box label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--forest);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .prefix-row {
+      display: flex;
+      gap: 6px;
     }
 
     .photo-list {
@@ -306,8 +379,8 @@
     }
 
     .photo-mini {
-      width: 38px;
-      height: 46px;
+      width: 40px;
+      height: 50px;
       border-radius: 6px;
       background: #EAE3D7;
       overflow: hidden;
@@ -332,6 +405,13 @@
       text-overflow: ellipsis;
       white-space: nowrap;
       font-size: 0.78rem;
+    }
+
+    .photo-stats {
+      font-size: 0.72rem;
+      color: var(--ok);
+      margin-top: 2px;
+      font-weight: 600;
     }
 
     .photo-tags {
@@ -483,7 +563,7 @@
     </div>
 
     <div id="progress-banner" class="banner banner-progress">
-      <span id="progress-text">Выполняю публикацию…</span>
+      <span id="progress-text">Выполняю…</span>
     </div>
 
     <!-- ВКЛАДКА 1: ФОРМА ТОВАРА -->
@@ -535,12 +615,46 @@
       <div class="card">
         <h2>Фотографии</h2>
         <div class="photo-tools">
+          <div class="compress-box">
+            <label class="toggle-row">
+              <span>Сжимать фото в WebP автоматически</span>
+              <input type="checkbox" id="opt-compress" checked>
+            </label>
+            <div id="compress-opts" class="compress-opts">
+              <div>
+                <label for="opt-max-side">Макс. сторона</label>
+                <select id="opt-max-side">
+                  <option value="1000">1000 px</option>
+                  <option value="1200" selected>1200 px (оптимально)</option>
+                  <option value="1600">1600 px (крупнее)</option>
+                </select>
+              </div>
+              <div>
+                <label for="opt-quality">Качество WebP</label>
+                <select id="opt-quality">
+                  <option value="0.78">78% (легче)</option>
+                  <option value="0.82" selected>82% (оптимально)</option>
+                  <option value="0.88">88% (чётче)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
           <div>
-            <label class="btn btn-dark btn-block" style="cursor:pointer;">
-              Выбрать фото с телефона / ПК (загрузятся сами)
+            <label class="btn btn-dark btn-block" id="btn-pick-label" style="cursor:pointer;">
+              Выбрать фото из галереи (сожмутся сами)
               <input type="file" id="file-picker" multiple accept="image/*" style="display:none;">
             </label>
-            <p class="hint">Выберите сжатые <b>.webp</b> файлы — при публикации они автоматически улетят в папку <b>images/</b> на GitHub. Первое фото станет обложкой.</p>
+            <p class="hint">Выбирайте любые оригиналы с камеры — они автоматически уменьшатся, переведутся в <b>.webp</b> и улетят в папку <b>images/</b> при публикации.</p>
+          </div>
+
+          <div class="rename-box">
+            <label for="photo-prefix">Имя первого фото (все остальные получат +1 к цифре):</label>
+            <div class="prefix-row">
+              <input type="text" id="photo-prefix" placeholder="sova_1 или просто sova (можно по-русски)">
+              <button type="button" id="btn-prefix-from-title" class="btn btn-sm">Из названия</button>
+            </div>
+            <p class="hint">Меняет имена всех новых фото в списке сразу при вводе. При перестановке стрелкой ↑ нумерация сама обновляется.</p>
           </div>
 
           <div class="manual-row">
@@ -667,6 +781,13 @@
   <script>
     const STORAGE_KEY = "golofeev_gh_admin_v1";
 
+    const RU_MAP = {
+      "а":"a","б":"b","в":"v","г":"g","д":"d","е":"e","ё":"e","ж":"zh","з":"z",
+      "и":"i","й":"y","к":"k","л":"l","м":"m","н":"n","о":"o","п":"p","р":"r",
+      "с":"s","т":"t","у":"u","ф":"f","х":"h","ц":"ts","ч":"ch","ш":"sh","щ":"sch",
+      "ъ":"","ы":"y","ь":"","э":"e","ю":"yu","я":"ya"
+    };
+
     const DEFAULT_DATA = {
       storeLinks: {
         ozon: "https://ozon.ru/s/golofeev",
@@ -711,7 +832,7 @@
 
     let catalogData = structuredClone(DEFAULT_DATA);
     let formPhotos = [];
-    let pendingFiles = new Map(); // path -> { file, previewUrl }
+    let pendingFiles = new Map(); // path -> { blob, ext, origStem, fileName, previewUrl, stats }
     let editingIndex = -1;
     let listDirty = false;
     let isBusy = false;
@@ -735,11 +856,201 @@
         "btn-publish-list",
         "btn-save-cfg",
         "btn-save-store-links",
-        "btn-reload-catalog"
+        "btn-reload-catalog",
+        "file-picker"
       ].forEach(id => {
         const b = el(id);
         if (b) b.disabled = busy;
       });
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes && bytes !== 0) return "";
+      if (bytes < 1024) return bytes + " Б";
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(bytes < 102400 ? 1 : 0) + " КБ";
+      return (bytes / (1024 * 1024)).toFixed(1) + " МБ";
+    }
+
+    function slugify(text) {
+      return String(text || "")
+        .toLowerCase()
+        .split("")
+        .map(ch => (RU_MAP[ch] !== undefined ? RU_MAP[ch] : ch))
+        .join("")
+        .replace(/[^a-z0-9]+/g, "_")
+        .replace(/^_+|_+$/g, "")
+        .slice(0, 32);
+    }
+
+    // Разбирает шаблон имени первого фото: sova, sova_1, sova_1.webp, сова 3 -> { base, startNum }
+    function parseRenamePattern(raw) {
+      let clean = String(raw || "").trim();
+      if (!clean) return null;
+      clean = clean.replace(/\.(webp|jpe?g|png|gif|heic|avif)$/i, "").trim();
+      if (!clean) return null;
+
+      let basePart = clean;
+      let startNum = 1;
+
+      const match = clean.match(/^(.*?)[_\-\s]*(\d+)$/);
+      if (match && match[1].trim()) {
+        basePart = match[1].trim();
+        startNum = Math.max(1, parseInt(match[2], 10));
+      }
+
+      const base = slugify(basePart);
+      if (!base) return null;
+      return { base, startNum };
+    }
+
+    // Переименовывает все новые фото в карточке на лету с шагом +1
+    function applyPhotoRenaming() {
+      const pattern = parseRenamePattern(el("photo-prefix").value);
+      const nextPhotos = [];
+      const nextPending = new Map();
+      const usedPaths = new Set();
+
+      formPhotos.forEach(path => {
+        if (!pendingFiles.has(path)) {
+          usedPaths.add(path);
+        }
+      });
+
+      let nextNum = pattern ? pattern.startNum : 1;
+
+      formPhotos.forEach(oldPath => {
+        if (!pendingFiles.has(oldPath)) {
+          nextPhotos.push(oldPath);
+          return;
+        }
+
+        const entry = pendingFiles.get(oldPath);
+        const ext = entry.ext || ".webp";
+        let newPath;
+
+        if (pattern) {
+          newPath = `images/${pattern.base}_${nextNum}${ext}`;
+          while (usedPaths.has(newPath)) {
+            nextNum++;
+            newPath = `images/${pattern.base}_${nextNum}${ext}`;
+          }
+          nextNum++;
+        } else {
+          const stem = entry.origStem || "photo";
+          newPath = `images/${stem}${ext}`;
+          let c = 2;
+          while (usedPaths.has(newPath)) {
+            newPath = `images/${stem}_${c}${ext}`;
+            c++;
+          }
+        }
+
+        usedPaths.add(newPath);
+        entry.fileName = newPath.split("/").pop();
+        nextPending.set(newPath, entry);
+        nextPhotos.push(newPath);
+      });
+
+      formPhotos = nextPhotos;
+      pendingFiles = nextPending;
+      renderPhotosList();
+    }
+
+    // Декодирование и сжатие фото в WebP прямо в браузере
+    async function loadDrawableImage(file) {
+      if (typeof createImageBitmap === "function") {
+        try {
+          const bitmap = await createImageBitmap(file);
+          return {
+            source: bitmap,
+            width: bitmap.width,
+            height: bitmap.height,
+            cleanup: () => bitmap.close()
+          };
+        } catch {}
+      }
+      const url = URL.createObjectURL(file);
+      return await new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          resolve({
+            source: img,
+            width: img.naturalWidth,
+            height: img.naturalHeight,
+            cleanup: () => {}
+          });
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          reject(new Error("Не удалось открыть изображение " + file.name));
+        };
+        img.src = url;
+      });
+    }
+
+    async function processImageFile(file) {
+      const doCompress = el("opt-compress").checked;
+      const maxSide = Number(el("opt-max-side").value) || 1200;
+      const quality = Number(el("opt-quality").value) || 0.82;
+      const origExtMatch = file.name.match(/\.([a-z0-9]+)$/i);
+      const origExt = origExtMatch ? "." + origExtMatch[1].toLowerCase() : ".jpg";
+
+      if (!doCompress) {
+        return {
+          blob: file,
+          ext: origExt,
+          stats: `Без сжатия · ${formatBytes(file.size)}`
+        };
+      }
+
+      const decoded = await loadDrawableImage(file);
+      const { source, width, height, cleanup } = decoded;
+
+      try {
+        const longSide = Math.max(width, height);
+
+        if (file.type === "image/webp" && longSide <= maxSide && file.size <= 220 * 1024) {
+          return {
+            blob: file,
+            ext: ".webp",
+            stats: `Уже WebP · ${formatBytes(file.size)} · ${width}×${height}`
+          };
+        }
+
+        const scale = longSide > maxSide ? maxSide / longSide : 1;
+        const targetW = Math.max(1, Math.round(width * scale));
+        const targetH = Math.max(1, Math.round(height * scale));
+
+        const canvas = document.createElement("canvas");
+        canvas.width = targetW;
+        canvas.height = targetH;
+        const ctx = canvas.getContext("2d");
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(source, 0, 0, targetW, targetH);
+
+        let blob = await new Promise(res => canvas.toBlob(res, "image/webp", quality));
+        let ext = ".webp";
+
+        if (!blob || blob.type !== "image/webp") {
+          blob = await new Promise(res => canvas.toBlob(res, "image/jpeg", quality));
+          ext = ".jpg";
+        }
+
+        canvas.width = 0;
+        canvas.height = 0;
+
+        if (!blob) throw new Error("Не удалось сжать " + file.name);
+
+        return {
+          blob,
+          ext,
+          stats: `${formatBytes(file.size)} → ${formatBytes(blob.size)} · ${targetW}×${targetH}`
+        };
+      } finally {
+        cleanup();
+      }
     }
 
     function loadConfig() {
@@ -803,7 +1114,7 @@
       return new TextDecoder().decode(bytes);
     }
 
-    function fileToBase64(file) {
+    function blobToBase64(blob) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => {
@@ -811,8 +1122,8 @@
           const idx = res.indexOf(",");
           resolve(idx >= 0 ? res.slice(idx + 1) : res);
         };
-        reader.onerror = () => reject(new Error("Не удалось прочитать файл " + file.name));
-        reader.readAsDataURL(file);
+        reader.onerror = () => reject(new Error("Не удалось прочитать файл для загрузки"));
+        reader.readAsDataURL(blob);
       });
     }
 
@@ -919,6 +1230,26 @@
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
 
+    el("opt-compress").addEventListener("change", () => {
+      el("compress-opts").classList.toggle("hidden", !el("opt-compress").checked);
+    });
+
+    el("photo-prefix").addEventListener("input", () => {
+      if (pendingFiles.size > 0) applyPhotoRenaming();
+    });
+
+    el("btn-prefix-from-title").addEventListener("click", () => {
+      const title = el("f-title").value.trim();
+      if (!title) {
+        showToast("Сначала введите название товара выше");
+        el("f-title").focus();
+        return;
+      }
+      const clean = slugify(title).split("_").slice(0, 3).join("_");
+      el("photo-prefix").value = (clean || "item") + "_1";
+      if (pendingFiles.size > 0) applyPhotoRenaming();
+    });
+
     function populateSectionsSelect() {
       const select = el("f-section");
       const current = select.value;
@@ -1005,6 +1336,14 @@
         code.textContent = src;
         meta.appendChild(code);
 
+        const pending = pendingFiles.get(src);
+        if (pending && pending.stats) {
+          const stLine = document.createElement("div");
+          stLine.className = "photo-stats";
+          stLine.textContent = pending.stats;
+          meta.appendChild(stLine);
+        }
+
         const tags = document.createElement("div");
         tags.className = "photo-tags";
         if (idx === 0) {
@@ -1014,7 +1353,7 @@
           tags.appendChild(b);
         }
         const st = document.createElement("span");
-        if (pendingFiles.has(src)) {
+        if (pending) {
           st.className = "tag tag-new";
           st.textContent = "Загрузится при публикации";
         } else {
@@ -1032,7 +1371,7 @@
           up.textContent = "↑";
           up.addEventListener("click", () => {
             [formPhotos[idx - 1], formPhotos[idx]] = [formPhotos[idx], formPhotos[idx - 1]];
-            renderPhotosList();
+            applyPhotoRenaming();
           });
           row.appendChild(up);
         }
@@ -1042,8 +1381,12 @@
         del.className = "btn btn-sm btn-danger";
         del.textContent = "×";
         del.addEventListener("click", () => {
-          formPhotos.splice(idx, 1);
-          renderPhotosList();
+          const removed = formPhotos.splice(idx, 1)[0];
+          if (pendingFiles.has(removed)) {
+            URL.revokeObjectURL(pendingFiles.get(removed).previewUrl);
+            pendingFiles.delete(removed);
+          }
+          applyPhotoRenaming();
         });
         row.appendChild(del);
 
@@ -1051,21 +1394,41 @@
       });
     }
 
-    el("file-picker").addEventListener("change", (e) => {
+    el("file-picker").addEventListener("change", async (e) => {
       const files = Array.from(e.target.files || []);
-      files.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }));
-      files.forEach(file => {
-        const path = normalizeImagePath(file.name);
-        if (!path) return;
-        if (pendingFiles.has(path)) {
-          URL.revokeObjectURL(pendingFiles.get(path).previewUrl);
-        }
-        pendingFiles.set(path, { file, previewUrl: URL.createObjectURL(file) });
-        if (!formPhotos.includes(path)) formPhotos.push(path);
-      });
       e.target.value = "";
-      renderPhotosList();
-      if (files.length) showToast("Готово к загрузке фото: " + files.length);
+      if (!files.length || isBusy) return;
+
+      files.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }));
+      let okCount = 0;
+
+      try {
+        for (let i = 0; i < files.length; i++) {
+          const file = files[i];
+          setBusy(true, `Сжимаю фото ${i + 1} из ${files.length}…`);
+          const res = await processImageFile(file);
+          const origStem = slugify(file.name.replace(/\.[^.]+$/, "")) || "photo";
+          const tempKey = `__tmp_${Date.now()}_${i}_${Math.random().toString(36).slice(2, 6)}`;
+
+          pendingFiles.set(tempKey, {
+            blob: res.blob,
+            ext: res.ext,
+            origStem,
+            fileName: "",
+            previewUrl: URL.createObjectURL(res.blob),
+            stats: res.stats
+          });
+          formPhotos.push(tempKey);
+          okCount++;
+        }
+        applyPhotoRenaming();
+        showToast("Подготовлено фото: " + okCount);
+      } catch (err) {
+        applyPhotoRenaming();
+        showToast(err.message || "Ошибка при сжатии фото");
+      } finally {
+        setBusy(false);
+      }
     });
 
     el("btn-add-manual-photo").addEventListener("click", () => {
@@ -1073,7 +1436,7 @@
       if (!path) return;
       if (!formPhotos.includes(path)) formPhotos.push(path);
       el("manual-photo").value = "";
-      renderPhotosList();
+      applyPhotoRenaming();
     });
 
     document.querySelectorAll("[data-badge]").forEach(btn => {
@@ -1102,6 +1465,7 @@
       el("f-ym").value = "";
       el("f-wb").value = "";
       el("f-max").value = "";
+      el("photo-prefix").value = "";
       formPhotos = [];
       clearPendingFiles();
       el("edit-banner").classList.remove("show");
@@ -1155,7 +1519,6 @@
         if (!silent) showToast(err.message);
       }
 
-      // Резервная загрузка публичного products.json
       try {
         const url = (location.protocol === "http:" || location.protocol === "https:")
           ? "products.json?v=" + Date.now()
@@ -1195,7 +1558,7 @@
       return cfg;
     }
 
-    // Главная кнопка: загрузка фото + обновление products.json
+    // Главная кнопка: загрузка сжатых фото + обновление products.json
     el("btn-publish-product").addEventListener("click", async () => {
       if (isBusy) return;
       if (!el("f-title").value.trim()) {
@@ -1212,16 +1575,14 @@
       try {
         setBusy(true, "Подключаюсь к GitHub…");
 
-        // 1. Загружаем все новые фото строго по одному
         for (let i = 0; i < filesToUpload.length; i++) {
           const path = filesToUpload[i];
           const entry = pendingFiles.get(path);
-          setBusy(true, `Загружаю фото ${i + 1} из ${filesToUpload.length}: ${entry.file.name}…`);
-          const b64 = await fileToBase64(entry.file);
-          await ghPutFile(cfg, path, b64, "Фото товара: " + entry.file.name);
+          setBusy(true, `Загружаю фото ${i + 1} из ${filesToUpload.length}: ${entry.fileName}…`);
+          const b64 = await blobToBase64(entry.blob);
+          await ghPutFile(cfg, path, b64, "Фото товара: " + entry.fileName);
         }
 
-        // 2. Обновляем список и заливаем products.json
         setBusy(true, "Обновляю products.json…");
         const nextProducts = [...(catalogData.products || [])];
         if (editingIndex >= 0 && editingIndex < nextProducts.length) {
@@ -1249,7 +1610,6 @@
       }
     });
 
-    // Сохранение изменений порядка/удаления в каталоге
     el("btn-publish-list").addEventListener("click", async () => {
       if (isBusy) return;
       const cfg = requireToken();
@@ -1268,7 +1628,6 @@
       }
     });
 
-    // Сохранение ссылок в шапке
     el("btn-save-store-links").addEventListener("click", async () => {
       if (isBusy) return;
       const cfg = requireToken();
