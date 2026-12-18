@@ -141,10 +141,11 @@
     }
 
     .store-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+      width: 100%;
     }
 
     /* Полоса преимуществ мастерской */
@@ -196,6 +197,7 @@
       font-size: 0.86rem;
       font-weight: 600;
       text-decoration: none;
+      text-align: center;
       cursor: pointer;
       transition: transform 0.15s ease, background-color 0.18s ease, border-color 0.18s ease;
       border: 1px solid var(--border);
@@ -216,6 +218,12 @@
     .btn-primary:hover {
       background: var(--accent-hover);
       border-color: var(--accent-hover);
+    }
+
+    .hero-wrap .btn {
+      width: 100%;
+      padding: 11px 16px;
+      font-size: 0.9rem;
     }
 
     .hero-wrap .btn:not(.btn-primary) {
@@ -839,6 +847,20 @@
       transform: scale(0.98);
     }
 
+    /* Две равные кнопки в ряд на широких экранах */
+    @media (min-width: 580px) {
+      .store-links {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 560px;
+        gap: 12px;
+      }
+
+      .hero-wrap .btn {
+        padding: 11px 14px;
+        white-space: nowrap;
+      }
+    }
+
     /* Планшет и ПК */
     @media (min-width: 720px) {
       .container {
@@ -1033,10 +1055,10 @@
   <script>
     const BASE_TITLE = "Мастерская Александра Голофеева";
     const PLATFORMS = [
-      { key: "ozon", label: "Купить на Ozon",  short: "Магазин на Ozon", dot: "dot-ozon", cls: "" },
-      { key: "wb",   label: "Wildberries",     short: "Wildberries",     dot: "dot-wb",   cls: "" },
-      { key: "ym",   label: "Купить на Яндекс Маркет",   short: "Магазин на Яндекс Маркет",   dot: "dot-ym",   cls: "" },
-      { key: "max",  label: "Связаться в MAX", short: "Написать в MAX",  dot: "dot-max",  cls: "btn-max" }
+      { key: "ozon", label: "Купить на Ozon",           short: "Магазин на Ozon",          dot: "dot-ozon", cls: "" },
+      { key: "wb",   label: "Купить на Wildberries",    short: "Магазин на Wildberries",   dot: "dot-wb",   cls: "" },
+      { key: "ym",   label: "Купить на Яндекс Маркете", short: "Магазин на Яндекс Маркет", dot: "dot-ym",   cls: "" },
+      { key: "max",  label: "Связаться в MAX",          short: "Написать в MAX",           dot: "dot-max",  cls: "btn-max" }
     ];
 
     let allProducts = [];
@@ -1201,11 +1223,9 @@
       container.innerHTML = "";
       if (!storeLinks) return;
 
-      let firstShown = false;
       PLATFORMS.forEach(p => {
         if (!isValidUrl(storeLinks[p.key])) return;
-        const isPrimary = !firstShown && p.key !== "max";
-        if (isPrimary) firstShown = true;
+        const isPrimary = p.key !== "max";
         container.appendChild(
           createLinkButton(storeLinks[p.key], p.short, p.dot, p.cls, isPrimary)
         );
@@ -1398,11 +1418,9 @@
       const actions = document.getElementById("modal-actions");
       actions.innerHTML = "";
 
-      let primaryAdded = false;
       PLATFORMS.forEach(p => {
         if (!isValidUrl(product[p.key])) return;
-        const isPrimary = !primaryAdded && p.key !== "max";
-        if (isPrimary) primaryAdded = true;
+        const isPrimary = p.key !== "max";
         actions.appendChild(
           createLinkButton(product[p.key], p.label, p.dot, p.cls, isPrimary)
         );
