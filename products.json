@@ -7,12 +7,21 @@
   },
   "products": [
     {
-      "title": "3D-закладка «Сова»",
+      "title": "Закладка «Скелет анатомический»",
       "category": "Закладки",
-      "price": 390,
-      "description": "Рельефная закладка из PLA-пластика. Лёгкая, прочная, не мнёт страницы.",
-      "image": "images/owl-bookmark.webp",
-      "ozon": "https://ozon.ru/s/golofeev",
+      "badge": "Хит",
+      "description": "Пластиковая рельефная закладка 20 × 5 см. Оригинальный подарок врачу, медику, студенту, а также атмосферный сувенир на Хэллоуин и Тайный Санта.",
+      "images": [
+        "images/skelet_1.webp",
+        "images/skelet_2.webp",
+        "images/skelet_3.webp",
+        "images/skelet_4.webp",
+        "images/skelet_5.webp",
+        "images/skelet_6.webp",
+        "images/skelet_7.webp",
+        "images/skelet_8.webp"
+      ],
+      "ozon": "https://ozon.ru/t/uK1AG06",
       "wb": "",
       "ym": "",
       "max": ""
@@ -20,9 +29,8 @@
     {
       "title": "Ламинированная закладка с классической живописью",
       "category": "Закладки",
-      "price": 290,
       "description": "Плотная печать с матовой ламинацией и скруглёнными уголками.",
-      "image": "images/art-bookmark.webp",
+      "image": "",
       "ozon": "https://ozon.ru/s/golofeev",
       "wb": "",
       "ym": "",
@@ -31,9 +39,8 @@
     {
       "title": "Открытка с капибарой",
       "category": "Открытки",
-      "price": 190,
       "description": "Плотная бумага 330 г/м² и немного сухого юмора. С обратной стороны — место для подписи.",
-      "image": "images/capybara-card.webp",
+      "image": "",
       "ozon": "https://ozon.ru/s/golofeev",
       "wb": "",
       "ym": "",
@@ -42,9 +49,8 @@
     {
       "title": "Кейкап «Кошачья лапка» (Cherry MX)",
       "category": "Кейкапы и брелоки",
-      "price": 450,
       "description": "Подходит для механических клавиатур с крестообразным стемом. Печатаю сам на 3D-принтере.",
-      "image": "images/paw-keycap.webp",
+      "image": "",
       "ozon": "https://ozon.ru/s/golofeev",
       "wb": "",
       "ym": "",
