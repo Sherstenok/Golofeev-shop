@@ -373,6 +373,19 @@
       backdrop-filter: blur(4px);
     }
 
+    .card-photo-count {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(24, 38, 32, 0.68);
+      color: #F7F4EE;
+      font-size: 0.68rem;
+      font-weight: 500;
+      padding: 3px 7px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
     .img-placeholder {
       display: flex;
       flex-direction: column;
@@ -431,7 +444,6 @@
       overflow: hidden;
     }
 
-    /* На мобильном прячем длинное описание в шторку, чтобы сетка дышала */
     .card-desc {
       display: none;
       font-size: 0.85rem;
@@ -450,6 +462,10 @@
       border-top: 1px solid rgba(229, 221, 208, 0.6);
     }
 
+    .card-footer.no-price {
+      justify-content: flex-end;
+    }
+
     .card-price {
       font-size: 0.98rem;
       font-weight: 700;
@@ -458,7 +474,7 @@
     }
 
     .card-cta {
-      font-size: 0.75rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: var(--accent);
       display: inline-flex;
@@ -478,11 +494,11 @@
       font-size: 0.92rem;
     }
 
-    /* Выезжающая карточка товара (модальное окно / шторка) */
+    /* Выезжающая карточка товара с галереей */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(16, 24, 20, 0.62);
+      background: rgba(16, 24, 20, 0.66);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       z-index: 100;
@@ -502,7 +518,7 @@
     .modal-sheet {
       background: var(--surface);
       width: 100%;
-      max-width: 760px;
+      max-width: 820px;
       max-height: 92vh;
       border-radius: 22px 22px 0 0;
       overflow-y: auto;
@@ -520,12 +536,12 @@
       position: absolute;
       top: 12px;
       right: 12px;
-      z-index: 5;
+      z-index: 10;
       width: 36px;
       height: 36px;
       border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.45);
-      background: rgba(24, 38, 32, 0.72);
+      background: rgba(24, 38, 32, 0.74);
       color: #FFFFFF;
       font-size: 1.35rem;
       line-height: 1;
@@ -540,16 +556,107 @@
       grid-template-columns: 1fr;
     }
 
-    .modal-media {
-      aspect-ratio: 4 / 3;
-      background: linear-gradient(155deg, #F3EFE7 0%, #E7DFD2 100%);
+    .modal-media-wrap {
+      background: var(--surface-soft);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-media-stage {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      max-height: 54vh;
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      background: linear-gradient(155deg, #F3EFE7 0%, #E7DFD2 100%);
+      user-select: none;
     }
 
-    .modal-media img {
+    .modal-media-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .gallery-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(24, 38, 32, 0.62);
+      color: #FFFFFF;
+      font-size: 1.25rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .gallery-nav:hover {
+      background: rgba(24, 38, 32, 0.85);
+    }
+
+    .gallery-nav.prev { left: 10px; }
+    .gallery-nav.next { right: 10px; }
+
+    .gallery-counter {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(24, 38, 32, 0.72);
+      color: #F7F4EE;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-thumbs {
+      display: flex;
+      gap: 8px;
+      padding: 10px 14px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      background: #F4F0E8;
+      border-top: 1px solid var(--border);
+    }
+
+    .modal-thumbs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .thumb-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      padding: 0;
+      background: #E7DFD2;
+      flex-shrink: 0;
+      cursor: pointer;
+      opacity: 0.68;
+      transition: opacity 0.15s ease, border-color 0.15s ease;
+    }
+
+    .thumb-btn.active {
+      border-color: var(--accent);
+      opacity: 1;
+    }
+
+    .thumb-btn img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -694,12 +801,13 @@
       }
 
       .modal-layout {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 1.05fr 0.95fr;
       }
 
-      .modal-media {
+      .modal-media-stage {
         aspect-ratio: auto;
-        min-height: 380px;
+        min-height: 390px;
+        max-height: 460px;
       }
 
       .modal-content {
@@ -768,18 +876,21 @@
     </div>
   </footer>
 
-  <!-- Шторка товара -->
+  <!-- Шторка товара с галереей -->
   <div id="product-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
-    <div class="modal-sheet">
+    <div id="modal-sheet" class="modal-sheet">
       <button type="button" id="modal-close" class="modal-close" aria-label="Закрыть">&times;</button>
       <div class="modal-layout">
-        <div id="modal-media" class="modal-media"></div>
+        <div class="modal-media-wrap">
+          <div id="modal-stage" class="modal-media-stage"></div>
+          <div id="modal-thumbs" class="modal-thumbs" style="display: none;"></div>
+        </div>
         <div class="modal-content">
           <div id="modal-category" class="card-category"></div>
           <h2 id="modal-title" class="modal-title"></h2>
-          <div id="modal-price" class="modal-price"></div>
+          <div id="modal-price" class="modal-price" style="display: none;"></div>
           <p id="modal-desc" class="modal-desc"></p>
-          <div class="modal-note">Изготавливается вручную малыми партиями. Выберите удобную площадку для заказа или напишите напрямую.</div>
+          <div id="modal-note" class="modal-note"></div>
           <div id="modal-actions" class="modal-actions"></div>
         </div>
       </div>
@@ -796,17 +907,38 @@
 
     let allProducts = [];
     let currentCategory = "Все";
+    let modalImages = [];
+    let modalTitleText = "";
+    let currentImageIndex = 0;
+    let touchStartX = 0;
+    let touchStartY = 0;
 
     const modal = document.getElementById("product-modal");
+    const modalSheet = document.getElementById("modal-sheet");
+    const modalStage = document.getElementById("modal-stage");
+    const modalThumbs = document.getElementById("modal-thumbs");
     const modalClose = document.getElementById("modal-close");
 
     function isValidUrl(url) {
       return typeof url === "string" && /^https?:\/\//i.test(url.trim());
     }
 
+    function getProductImages(product) {
+      if (Array.isArray(product.images) && product.images.length) {
+        return product.images
+          .filter(src => typeof src === "string" && src.trim())
+          .map(src => src.trim());
+      }
+      if (typeof product.image === "string" && product.image.trim()) {
+        return [product.image.trim()];
+      }
+      return [];
+    }
+
     function formatPrice(value) {
+      if (value === null || value === undefined || value === "") return "";
       const num = Number(value);
-      if (Number.isNaN(num)) return "";
+      if (Number.isNaN(num) || num <= 0) return "";
       return num.toLocaleString("ru-RU") + " ₽";
     }
 
@@ -882,30 +1014,121 @@
       });
     }
 
-    function openProductModal(product) {
-      const media = document.getElementById("modal-media");
-      media.innerHTML = "";
+    function renderModalGallery() {
+      modalStage.innerHTML = "";
+      modalThumbs.innerHTML = "";
 
-      if (product.image && product.image.trim()) {
-        const img = document.createElement("img");
-        img.src = product.image.trim();
-        img.alt = product.title || "Товар мастерской";
-        img.onerror = () => {
-          media.innerHTML = "";
-          media.appendChild(createPlaceholder());
-        };
-        media.appendChild(img);
-      } else {
-        media.appendChild(createPlaceholder());
+      if (!modalImages.length) {
+        modalStage.appendChild(createPlaceholder());
+        modalThumbs.style.display = "none";
+        return;
       }
+
+      const img = document.createElement("img");
+      img.src = modalImages[currentImageIndex];
+      img.alt = modalTitleText || "Товар мастерской";
+      img.onerror = () => {
+        modalStage.innerHTML = "";
+        modalStage.appendChild(createPlaceholder());
+      };
+      modalStage.appendChild(img);
+
+      if (modalImages.length > 1) {
+        const prevBtn = document.createElement("button");
+        prevBtn.type = "button";
+        prevBtn.className = "gallery-nav prev";
+        prevBtn.setAttribute("aria-label", "Предыдущее фото");
+        prevBtn.textContent = "‹";
+        prevBtn.addEventListener("click", () => shiftModalImage(-1));
+
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "gallery-nav next";
+        nextBtn.setAttribute("aria-label", "Следующее фото");
+        nextBtn.textContent = "›";
+        nextBtn.addEventListener("click", () => shiftModalImage(1));
+
+        const counter = document.createElement("span");
+        counter.className = "gallery-counter";
+        counter.textContent = (currentImageIndex + 1) + " / " + modalImages.length;
+
+        modalStage.appendChild(prevBtn);
+        modalStage.appendChild(nextBtn);
+        modalStage.appendChild(counter);
+
+        modalThumbs.style.display = "flex";
+        modalImages.forEach((src, idx) => {
+          const tb = document.createElement("button");
+          tb.type = "button";
+          tb.className = "thumb-btn" + (idx === currentImageIndex ? " active" : "");
+          tb.setAttribute("aria-label", "Фото " + (idx + 1));
+
+          const tImg = document.createElement("img");
+          tImg.src = src;
+          tImg.alt = "";
+          tImg.loading = "lazy";
+          tb.appendChild(tImg);
+
+          tb.addEventListener("click", () => {
+            currentImageIndex = idx;
+            renderModalGallery();
+          });
+
+          modalThumbs.appendChild(tb);
+        });
+      } else {
+        modalThumbs.style.display = "none";
+      }
+    }
+
+    function shiftModalImage(step) {
+      if (modalImages.length <= 1) return;
+      currentImageIndex = (currentImageIndex + step + modalImages.length) % modalImages.length;
+      renderModalGallery();
+    }
+
+    modalStage.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    modalStage.addEventListener("touchend", (e) => {
+      if (modalImages.length <= 1 || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        shiftModalImage(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    function openProductModal(product) {
+      modalImages = getProductImages(product);
+      modalTitleText = product.title || "Товар мастерской";
+      currentImageIndex = 0;
+      renderModalGallery();
 
       document.getElementById("modal-category").textContent = product.category || "";
       document.getElementById("modal-title").textContent = product.title || "Без названия";
-      document.getElementById("modal-price").textContent = formatPrice(product.price);
+
+      const priceEl = document.getElementById("modal-price");
+      const priceText = formatPrice(product.price);
+      if (priceText) {
+        priceEl.textContent = priceText;
+        priceEl.style.display = "block";
+      } else {
+        priceEl.textContent = "";
+        priceEl.style.display = "none";
+      }
 
       const descEl = document.getElementById("modal-desc");
       descEl.textContent = product.description || "";
       descEl.style.display = product.description ? "block" : "none";
+
+      const noteEl = document.getElementById("modal-note");
+      noteEl.textContent = priceText
+        ? "Изготавливается вручную малыми партиями. Выберите удобную площадку для заказа или напишите напрямую."
+        : "Изготавливается вручную малыми партиями. Актуальная цена и сроки доставки — на странице площадки.";
 
       const actions = document.getElementById("modal-actions");
       actions.innerHTML = "";
@@ -920,6 +1143,7 @@
         );
       });
 
+      modalSheet.scrollTop = 0;
       modal.classList.add("open");
       modal.setAttribute("aria-hidden", "false");
       document.body.classList.add("modal-open");
@@ -936,10 +1160,18 @@
       if (e.target === modal) closeProductModal();
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && modal.classList.contains("open")) {
-        closeProductModal();
-      }
+      if (!modal.classList.contains("open")) return;
+      if (e.key === "Escape") closeProductModal();
+      if (e.key === "ArrowLeft") shiftModalImage(-1);
+      if (e.key === "ArrowRight") shiftModalImage(1);
     });
+
+    function addBadge(parent, text) {
+      const badge = document.createElement("span");
+      badge.className = "card-badge";
+      badge.textContent = text;
+      parent.appendChild(badge);
+    }
 
     function renderCatalog() {
       const container = document.getElementById("catalog");
@@ -965,6 +1197,7 @@
       }
 
       filtered.forEach(product => {
+        const images = getProductImages(product);
         const card = document.createElement("article");
         card.className = "card";
         card.tabIndex = 0;
@@ -974,9 +1207,9 @@
         const media = document.createElement("div");
         media.className = "card-media";
 
-        if (product.image && product.image.trim()) {
+        if (images.length) {
           const img = document.createElement("img");
-          img.src = product.image.trim();
+          img.src = images[0];
           img.alt = product.title || "Товар мастерской";
           img.loading = "lazy";
           img.onerror = () => {
@@ -991,6 +1224,13 @@
 
         if (product.badge) {
           addBadge(media, product.badge);
+        }
+
+        if (images.length > 1) {
+          const countBadge = document.createElement("span");
+          countBadge.className = "card-photo-count";
+          countBadge.textContent = images.length + " фото";
+          media.appendChild(countBadge);
         }
 
         const body = document.createElement("div");
@@ -1015,17 +1255,20 @@
           body.appendChild(desc);
         }
 
+        const priceText = formatPrice(product.price);
         const footer = document.createElement("div");
-        footer.className = "card-footer";
+        footer.className = "card-footer" + (priceText ? "" : " no-price");
 
-        const price = document.createElement("span");
-        price.className = "card-price";
-        price.textContent = formatPrice(product.price);
-        footer.appendChild(price);
+        if (priceText) {
+          const price = document.createElement("span");
+          price.className = "card-price";
+          price.textContent = priceText;
+          footer.appendChild(price);
+        }
 
         const cta = document.createElement("span");
         cta.className = "card-cta";
-        cta.textContent = "Купить →";
+        cta.textContent = priceText ? "Купить →" : "Смотреть →";
         footer.appendChild(cta);
 
         body.appendChild(footer);
@@ -1042,13 +1285,6 @@
 
         container.appendChild(card);
       });
-    }
-
-    function addBadge(parent, text) {
-      const badge = document.createElement("span");
-      badge.className = "card-badge";
-      badge.textContent = text;
-      parent.appendChild(badge);
     }
 
     async function init() {
