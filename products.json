@@ -1,1 +1,54 @@
-
+{
+  "storeLinks": {
+    "ozon": "https://ozon.ru/s/golofeev",
+    "wb": "",
+    "ym": "",
+    "max": ""
+  },
+  "products": [
+    {
+      "title": "3D-закладка «Сова»",
+      "category": "Закладки",
+      "price": 390,
+      "description": "Рельефная закладка из PLA-пластика. Лёгкая, прочная, не мнёт страницы.",
+      "image": "images/owl-bookmark.webp",
+      "ozon": "https://ozon.ru/s/golofeev",
+      "wb": "",
+      "ym": "",
+      "max": ""
+    },
+    {
+      "title": "Ламинированная закладка с классической живописью",
+      "category": "Закладки",
+      "price": 290,
+      "description": "Плотная печать с матовой ламинацией и скруглёнными уголками.",
+      "image": "images/art-bookmark.webp",
+      "ozon": "https://ozon.ru/s/golofeev",
+      "wb": "",
+      "ym": "",
+      "max": ""
+    },
+    {
+      "title": "Открытка с капибарой",
+      "category": "Открытки",
+      "price": 190,
+      "description": "Плотная бумага 330 г/м² и немного сухого юмора. С обратной стороны — место для подписи.",
+      "image": "images/capybara-card.webp",
+      "ozon": "https://ozon.ru/s/golofeev",
+      "wb": "",
+      "ym": "",
+      "max": ""
+    },
+    {
+      "title": "Кейкап «Кошачья лапка» (Cherry MX)",
+      "category": "Кейкапы и брелоки",
+      "price": 450,
+      "description": "Подходит для механических клавиатур с крестообразным стемом. Печатаю сам на 3D-принтере.",
+      "image": "images/paw-keycap.webp",
+      "ozon": "https://ozon.ru/s/golofeev",
+      "wb": "",
+      "ym": "",
+      "max": ""
+    }
+  ]
+}
