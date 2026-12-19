@@ -1,19 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<!-- Yandex.Metrika counter -->
-<script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115198014', 'ym');
-
-    ym(115198014, 'init', {ssr:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/115198014" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika counter -->
-  <head>
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Мастерская Александра Голофеева</title>
@@ -29,6 +16,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+      (function(m,e,t,r,i,k,a){
+          m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+          m[i].l=1*new Date();
+          for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+          k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+      })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115198014', 'ym');
+
+      ym(115198014, 'init', {ssr:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+  </script>
+  <!-- /Yandex.Metrika counter -->
   <style>
     :root {
       --bg: #F7F4EE;
@@ -578,6 +577,7 @@
       justify-content: center;
       opacity: 0;
       pointer-events: none;
+      overscroll-behavior: contain;
       transition: opacity 0.22s ease;
     }
 
@@ -611,6 +611,7 @@
       width: 100%;
       overflow-y: auto;
       overflow-x: hidden;
+      overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
     }
 
@@ -996,6 +997,7 @@
   </style>
 </head>
 <body>
+  <noscript><div><img src="https://mc.yandex.ru/watch/115198014" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
   <header class="hero-wrap">
     <div class="container">
       <div class="hero-top">
@@ -1096,8 +1098,17 @@
     let currentImageIndex = 0;
     let touchStartX = 0;
     let touchStartY = 0;
+    let modalHistoryPushed = false;
+    let ignoreNextPopstate = false;
+    let modalResetTimer = null;
+    let sheetStartX = 0;
+    let sheetStartY = 0;
+    let sheetCanDrag = false;
+    let sheetDragging = false;
+    let sheetDeltaY = 0;
 
     const modal = document.getElementById("product-modal");
+    const modalSheet = document.getElementById("modal-sheet");
     const modalScroll = document.getElementById("modal-scroll");
     const modalStage = document.getElementById("modal-stage");
     const modalThumbs = document.getElementById("modal-thumbs");
@@ -1415,6 +1426,10 @@
     }, { passive: true });
 
     function openProductModal(product) {
+      clearTimeout(modalResetTimer);
+      modalSheet.style.transition = "";
+      modalSheet.style.transform = "";
+
       modalImages = getProductImages(product);
       modalTitleText = product.title || "Товар мастерской";
       currentImageIndex = 0;
@@ -1453,19 +1468,113 @@
         );
       });
 
+      const wasOpen = modal.classList.contains("open");
       modalScroll.scrollTop = 0;
       modal.classList.add("open");
       modal.setAttribute("aria-hidden", "false");
       document.body.classList.add("modal-open");
+
+      if (!wasOpen && !modalHistoryPushed) {
+        history.pushState({ productModal: true }, "", window.location.href);
+        modalHistoryPushed = true;
+      }
     }
 
-    function closeProductModal() {
+    function hideProductModal(keepTransform = false) {
       modal.classList.remove("open");
       modal.setAttribute("aria-hidden", "true");
       document.body.classList.remove("modal-open");
+
+      if (keepTransform) {
+        modalResetTimer = setTimeout(() => {
+          if (!modal.classList.contains("open")) {
+            modalSheet.style.transition = "";
+            modalSheet.style.transform = "";
+          }
+        }, 260);
+      } else {
+        modalSheet.style.transition = "";
+        modalSheet.style.transform = "";
+      }
     }
 
-    modalClose.addEventListener("click", closeProductModal);
+    function closeProductModal(keepTransform = false) {
+      if (!modal.classList.contains("open")) return;
+      hideProductModal(keepTransform);
+      if (modalHistoryPushed) {
+        modalHistoryPushed = false;
+        ignoreNextPopstate = true;
+        history.back();
+      }
+    }
+
+    /* Смахивание карточки вниз на смартфоне */
+    modalSheet.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1 || window.innerWidth >= 720) {
+        sheetCanDrag = false;
+        return;
+      }
+      if (e.target.closest(".modal-thumbs")) {
+        sheetCanDrag = false;
+        return;
+      }
+      sheetStartX = e.touches[0].clientX;
+      sheetStartY = e.touches[0].clientY;
+      sheetCanDrag = modalScroll.scrollTop <= 0;
+      sheetDragging = false;
+      sheetDeltaY = 0;
+    }, { passive: true });
+
+    modalSheet.addEventListener("touchmove", (e) => {
+      if (!sheetCanDrag || e.touches.length !== 1) return;
+      const dx = e.touches[0].clientX - sheetStartX;
+      const dy = e.touches[0].clientY - sheetStartY;
+
+      if (!sheetDragging) {
+        if (Math.abs(dx) > 10 && Math.abs(dx) >= Math.abs(dy)) {
+          sheetCanDrag = false;
+          return;
+        }
+        if (dy < -10) {
+          sheetCanDrag = false;
+          return;
+        }
+        if (dy > 12 && dy > Math.abs(dx) * 1.2) {
+          sheetDragging = true;
+          modalSheet.style.transition = "none";
+        }
+      }
+
+      if (sheetDragging) {
+        e.preventDefault();
+        sheetDeltaY = Math.max(0, dy);
+        modalSheet.style.transform = "translateY(" + sheetDeltaY + "px)";
+      }
+    }, { passive: false });
+
+    function finishSheetDrag() {
+      if (!sheetDragging) {
+        sheetCanDrag = false;
+        return;
+      }
+      sheetDragging = false;
+      sheetCanDrag = false;
+
+      if (sheetDeltaY > 90) {
+        modalSheet.style.transition = "transform 0.2s ease";
+        modalSheet.style.transform = "translateY(100%)";
+        closeProductModal(true);
+      } else {
+        modalSheet.style.transition = "";
+        modalSheet.style.transform = "";
+      }
+      sheetDeltaY = 0;
+    }
+
+    modalSheet.addEventListener("touchend", finishSheetDrag, { passive: true });
+    modalSheet.addEventListener("touchcancel", finishSheetDrag, { passive: true });
+
+    modalClose.addEventListener("click", () => closeProductModal());
     modal.addEventListener("click", (e) => {
       if (e.target === modal) closeProductModal();
     });
@@ -1482,8 +1591,26 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    window.addEventListener("hashchange", syncSectionFromHash);
-    window.addEventListener("popstate", syncSectionFromHash);
+    window.addEventListener("hashchange", () => {
+      if (modal.classList.contains("open")) {
+        modalHistoryPushed = false;
+        hideProductModal();
+      }
+      syncSectionFromHash();
+    });
+
+    window.addEventListener("popstate", () => {
+      if (ignoreNextPopstate) {
+        ignoreNextPopstate = false;
+        return;
+      }
+      if (modal.classList.contains("open")) {
+        modalHistoryPushed = false;
+        hideProductModal();
+        return;
+      }
+      syncSectionFromHash();
+    });
 
     function addBadge(parent, text) {
       const badge = document.createElement("span");
@@ -1618,6 +1745,10 @@
     }
 
     async function init() {
+      if (history.state && history.state.productModal) {
+        history.replaceState(null, "", window.location.href);
+      }
+
       try {
         const res = await fetch("products.json?v=" + Date.now(), { cache: "no-store" });
         if (!res.ok) throw new Error("Файл не найден");
@@ -1638,28 +1769,28 @@
 
     init();
   </script>
-<p style="text-align:center; font-size:13px; opacity:0.75; margin:24px 0;">
-  <a href="privacy.html" style="color:inherit;">Политика конфиденциальности</a>
-</p>
-   <div id="cookie-banner" style="display:none; position:fixed; left:16px; right:16px; bottom:16px; max-width:520px; margin:0 auto; background:#1f2d24; color:#f7f4ee; padding:14px 16px; border-radius:14px; box-shadow:0 8px 24px rgba(0,0,0,0.25); z-index:9999; font-size:13px; line-height:1.45; align-items:center; justify-content:space-between; gap:12px;">
-  <span>Сайт использует файлы cookie и Яндекс Метрику для анализа посещаемости. <a href="privacy.html" style="color:#e6a382; text-decoration:underline;">Подробнее</a></span>
-  <button id="cookie-ok" type="button" style="background:#b86542; color:#fff; border:none; border-radius:8px; padding:8px 14px; font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap;">Понятно</button>
-</div>
-<script>
-  (function () {
-    if (!localStorage.getItem('cookie_accepted')) {
-      var b = document.getElementById('cookie-banner');
-      if (b) b.style.display = 'flex';
-    }
-    var btn = document.getElementById('cookie-ok');
-    if (btn) {
-      btn.addEventListener('click', function () {
-        localStorage.setItem('cookie_accepted', '1');
+  <p style="text-align:center; font-size:13px; opacity:0.75; margin:24px 0;">
+    <a href="privacy.html" style="color:inherit;">Политика конфиденциальности</a>
+  </p>
+  <div id="cookie-banner" style="display:none; position:fixed; left:16px; right:16px; bottom:16px; max-width:520px; margin:0 auto; background:#1f2d24; color:#f7f4ee; padding:14px 16px; border-radius:14px; box-shadow:0 8px 24px rgba(0,0,0,0.25); z-index:9999; font-size:13px; line-height:1.45; align-items:center; justify-content:space-between; gap:12px;">
+    <span>Сайт использует файлы cookie и Яндекс Метрику для анализа посещаемости. <a href="privacy.html" style="color:#e6a382; text-decoration:underline;">Подробнее</a></span>
+    <button id="cookie-ok" type="button" style="background:#b86542; color:#fff; border:none; border-radius:8px; padding:8px 14px; font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap;">Понятно</button>
+  </div>
+  <script>
+    (function () {
+      if (!localStorage.getItem('cookie_accepted')) {
         var b = document.getElementById('cookie-banner');
-        if (b) b.style.display = 'none';
-      });
-    }
-  })();
-</script> 
+        if (b) b.style.display = 'flex';
+      }
+      var btn = document.getElementById('cookie-ok');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          localStorage.setItem('cookie_accepted', '1');
+          var b = document.getElementById('cookie-banner');
+          if (b) b.style.display = 'none';
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
