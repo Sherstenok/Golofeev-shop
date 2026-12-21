@@ -148,6 +148,23 @@
       "wb": "",
       "ym": "https://market.yandex.ru/cc/Bs37xr",
       "max": ""
+    },
+    {
+      "title": "Открытка с днём рождения «Капибара: ты пережил ещё один год»",
+      "section": "cards",
+      "description": "Поздравительная открытка с юмором из «Мастерской Александра Голофеева» — для тех, кто ценит самоиронию и у кого вместо лишних слов всё скажет невозмутимая капибара. Напечатана на плотной фотобумаге, сзади есть удобная линовка для пожеланий, а чернила не размазываются. В комплекте идёт плотный крафтовый конверт, так что открытка сразу готова к вручению.",
+      "images": [
+        "images/kapibara_pereghil_1_den_1.webp",
+        "images/kapibara_pereghil_1_den_2.webp",
+        "images/kapibara_pereghil_1_den_3.webp",
+        "images/kapibara_pereghil_1_den_4.webp",
+        "images/kapibara_pereghil_1_den_5.webp",
+        "images/kapibara_pereghil_1_den_6.webp"
+      ],
+      "ozon": "https://ozon.ru/t/jwFBa8X",
+      "wb": "",
+      "ym": "",
+      "max": ""
     }
   ]
 }
